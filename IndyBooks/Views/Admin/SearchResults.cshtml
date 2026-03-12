@@ -26,7 +26,7 @@
     </tr>
 
     @foreach (var book in Model.Books)
-    {   <!-- TODO: NOTHING TO CHANGE, just notice how the data-id is unique to the Author
+    {   <!-- DONE: NOTHING TO CHANGE, just notice how the data-id is unique to the Author
              in each row. This allows JQuery.ajax to call the API with that row's Author's Id -->
         <tr data-id="@book.Author.Id"> 
             <td>

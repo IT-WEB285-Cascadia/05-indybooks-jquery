@@ -9,19 +9,29 @@ namespace IndyBooks.Controllers
     {
         private IWriterService _writerService;
         public ApiController(IWriterService writerService) { _writerService = writerService; }
-        /**
-         * BOOK COUNT: returns a new object holding the count of all the books by a single Author as
-                    Be sure it passes the ApiWriterTests  BOOK COUNT TEST
-         */
-        //TODO: Write the [HttpGet] annotation with the API route for this call
-       
-        public IActionResult GetAuthorBookCount(long id)
-        {
-            //TODO: return NotFound if their are no writers in the db with the id
-            
-            //TODO: return OK with the AJAX data as a new object, e.g.,{ Count = 3, Id = 5 } for the given writer         
-            return Ok();
-        }
+/**
+ * BOOK COUNT: returns a new object holding the count of all the books by a single Author
+ * Be sure it passes the ApiWriterTests BOOK COUNT TEST
+ */
+[HttpGet("writers/{id}/bookcount/")] // DONE: API route for this call
+public IActionResult GetAuthorBookCount(long id)
+{
+    // DONE: return NotFound if there are no writers with this id
+    if (_writerService.GetWriterById(id) == null)
+    {
+        return NotFound();
+    }
+
+    // DONE: get the books for this writer
+    var books = _writerService.GetAllBooksByWriter(id);
+
+    // DONE: return the object { Id = ?, Count = ? }
+    return Ok(new
+    {
+        Id = id,
+        Count = books.Count
+    });
+}
         /**
          * READ ALL: Retrieves a collection of writers
          * uses a GET verb with the URL pattern "api/writers"
@@ -102,4 +112,3 @@ namespace IndyBooks.Controllers
         }
     }
 }
-

@@ -5,28 +5,43 @@
 <head>
     <meta name="viewport" content="width=device-width" />
     <title>@ViewBag.Title - IndyBooks</title>
+
     <link rel="stylesheet" href="/Styles.css">
+
+    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
+    <!-- jQuery UI (needed for tooltip) -->
     <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js"></script>
 </head>
+
 <body>
-    <header>
-        <img id="logo" src="/Images/IndyBooksLogo.png" alt="Book Logo" />
-        <h1>Indy Books</h1>
-        <h2>Your Place for Reading</h2>
-    </header>
-    <nav>
-        <h3>Admin</h3>
-        <!-- Adds the menu option "All Books" that uses the asp-action to direct to the Index asp-action -->
-        <a asp-controller="Admin" asp-action="Index" asp-route-id="0">All Books</a>
-        <a asp-controller="Admin" asp-action="Search">Search</a>
-        <!-- add the link to the Create Book -->
-        <a asp-controller="Admin" asp-action="CreateBook">Create a Book</a>
-    </nav>
+
+<header>
+    <img id="logo" src="/Images/IndyBooksLogo.png" alt="Book Logo" />
+    <h1>Indy Books</h1>
+    <h2>Your Place for Reading</h2>
+</header>
+
+<nav>
+    <h3>Admin</h3>
+
+    <!-- All Books -->
+    <a asp-controller="Admin" asp-action="Index" asp-route-id="0">All Books</a>
+
+    <!-- Search -->
+    <a asp-controller="Admin" asp-action="Search">Search</a>
+
+    <!-- Create Book -->
+    <a asp-controller="Admin" asp-action="CreateBook">Create a Book</a>
+</nav>
+
     <div class="container body-content">
         @RenderBody()
     </div>
-    <!-- TODO:// Add the Scripts.js to the src attribute below -->
-     <script src=""></script>
+
+    <!-- DONE: Add the Scripts.js to the src attribute below -->
+    <script src="~/Scripts.js"></script>
+
 </body>
 </html>
