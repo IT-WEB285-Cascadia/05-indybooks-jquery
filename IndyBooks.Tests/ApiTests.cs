@@ -8,7 +8,7 @@ namespace IndyBooks.Tests;
 public class ApiWriterTests
 {
     private readonly Mock<IWriterService> _mockWriterService;
-   private readonly ApiController _controller;
+    private readonly ApiController _controller;
 
     public ApiWriterTests()
     {
@@ -37,11 +37,9 @@ public class ApiWriterTests
             new Book { AuthorId = 5 }
         };
 
+        //DONE: Setup mock service to return books for writer id 5
+        _mockWriterService.Setup(service => service.GetAllBooksByWriter(5)).Returns(mockBooks);
 
-        // Tell the mock service what to return when ApiController calls methods
-        //TODO: Once you are ready to test your work, uncomment the following line
-        //_mockWriterService.Setup(service => service.GetAllBooksByWriter(5)).Returns(mockBooks);
-        
         _mockWriterService.Setup(service => service.GetWriterById(5)).Returns(new Writer{});
         _mockWriterService.Setup(service => service.GetWriterById(6)).Returns((Writer?)null);
 
@@ -50,11 +48,9 @@ public class ApiWriterTests
         var noresults = _controller.GetAuthorBookCount(6);
 
         // Assert
-        // Verify that the result is an OK (HTTP 200) status
         var okResult = Assert.IsType<OkObjectResult>(result);
-        //Verify that the noresults is NotFound status
         var noResult = Assert.IsType<NotFoundResult>(noresults);
-        // Verify that the returned model has the correct property values        
+
         Assert.Equal("{ Id = 5, Count = 3 }", okResult.Value!.ToString()!.Trim() );
     }
 
@@ -68,7 +64,6 @@ public class ApiWriterTests
             new Writer { Id = 2, Name = "Rupert Sheldrake" }
         };
 
-        // Tell the mock service what to return when ApiController is called
         _mockWriterService.Setup(service => service.GetWriterList())
                            .Returns(mockWriters);
 
@@ -76,15 +71,13 @@ public class ApiWriterTests
         var result =  _controller.GetWriters();
 
         // Assert
-        // Verify that the result is an OK (HTTP 200) status
         var okResult = Assert.IsType<OkObjectResult>(result);
-
-        // Verify that the returned model is the list of products we mocked
         var returnedProducts = Assert.IsType<List<Writer>>(okResult.Value);
         Assert.Equal(2, returnedProducts.Count);
     }
- [Fact]
- public void GetWriterById_ReturnsOKWithWriter()
+
+    [Fact]
+    public void GetWriterById_ReturnsOKWithWriter()
     {
         // Arrange
         var mockWriters = new List<Writer>
@@ -94,7 +87,6 @@ public class ApiWriterTests
         };
         long id = 2;
 
-        // Tell the mock service what to return when ApiController is called
         _mockWriterService.Setup(service => service.GetWriterById(id))
                            .Returns(mockWriters.Single(w=>w.Id == id));
 
@@ -102,31 +94,21 @@ public class ApiWriterTests
         var result =  _controller.GetWriter(id);
 
         // Assert
-        // Verify that the result is an OK (HTTP 200) status
         var okResult = Assert.IsType<OkObjectResult>(result);
-        
-        // Verify that the returned model is mocked writer we selected
         var returnedWriter = Assert.IsType<Writer>(okResult.Value);
         Assert.Equal(mockWriters[1].Name, returnedWriter.Name); 
     }
+
     [Fact]
     public void GetWriterById_ReturnsNotFoundwithoutWriter()
     {
-        
-        // Arrange
         long nonExistentId = 0;
 
-        // Tell the mock service what to return when ApiController is called
         _mockWriterService.Setup(service => service.GetWriterById(nonExistentId))
                            .Returns((Writer?) null);
 
-        // Act
-
         var result =  _controller.GetWriter(nonExistentId);
 
-        // Assert
-        // Verify that the result is an NotFound (HTTP 404) status
         Assert.IsType<NotFoundResult>(result);
-        
     }
 }
