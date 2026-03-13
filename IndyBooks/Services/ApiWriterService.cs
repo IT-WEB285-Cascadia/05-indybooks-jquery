@@ -11,8 +11,9 @@ public class ApiWriterService : IWriterService
     
     public List<Book> GetAllBooksByWriter(long id) 
     {
-        //TODO: Implement the method GetAllBooksByWriter for IWriterService
-        return new List<Book>();
+        //DONE: Implement the method GetAllBooksByWriter for IWriterService
+        Writer? writer = _db.Writers.Include(w => w.Books).SingleOrDefault(w => w.Id == id);
+        return writer?.Books?.ToList() ?? new List<Book>();
     }
    
     public List<Writer> GetWriterList()
